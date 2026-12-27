@@ -7,7 +7,7 @@ mdp.oninput = () => { dire(''); mdp.removeAttribute('aria-invalid'); };
 const ouvrir = r => {
   const o = $('#ouvert'), lien = o.querySelector('a'), bouton = o.querySelector('button');
   o.querySelector('h1').textContent = document.title = r.titre; o.querySelector('p').textContent = r.phrase;
-  if (r.adresse && r.adresse.startsWith('https://')) { lien.href = r.adresse; lien.textContent = r.bouton; lien.hidden = false; }
+  if (r.adresse && r.adresse.startsWith('https://')) { lien.href = r.adresse; lien.textContent = r.bouton; lien.hidden = false; o.querySelector('.etapes').hidden = false; }
   else { bouton.textContent = r.attente; bouton.hidden = false; }
   mdp.value = ''; f.hidden = true; o.hidden = false; o.querySelector('h1').focus();
 };

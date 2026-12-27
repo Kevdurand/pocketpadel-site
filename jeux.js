@@ -18,6 +18,7 @@ else {
   const place = (el, x, yy) => { let a = 0, b = 0, o = el; while (o && o !== scene) { a += o.offsetLeft; b += o.offsetTop; o = o.offsetParent; } const c = getComputedStyle(el).translate; if (c.startsWith('-50%')) a -= el.offsetWidth / 2; return [a + el.offsetWidth * x, b + el.offsetHeight * yy]; };
   const mesure = () => { H = scene.offsetHeight; W = scene.offsetWidth; debout = W <= H; rayon = balles[0].offsetWidth / 2; R = [place(persos[0], .84, .47), place(persos[1], .165, .15)]; lance(); };
   // --- la partie : la balle vole d'une raquette à l'autre
+  let acte = -2; const liens = $$('.barre .o');
   let bt = 0, vers = 1, tour = 0, rayon = 20, cachee = null;
   // une balle dans chaque moitié, au même endroit : elle passe derrière les panneaux de verre
   const cache = c => { if (c !== cachee) { cachee = c; for (const b of balles) b.style.visibility = c ? 'hidden' : 'visible'; } };
@@ -36,12 +37,13 @@ else {
     const dt = Math.min(50, t - avant || 16); avant = t;
     const but = scrollY / H, l = 1 - Math.exp(-dt / 70); y += (but - y) * l; if (Math.abs(but - y) < .0004) y = but;
     penche += (survol - penche) * (1 - Math.exp(-dt / 130));
-    const h = 1 - entre(y, .1, .62), a = entre(y, .42, 1.35), b = entre(y, 2.25, 3.05);
-    let c = .5 + .5 * entre(y, .1, .95) - entre(y, 1.85, 2.75) + penche * h;
+    const h = 1 - entre(y, .1, .62), a = entre(y, .42, 1.35), b = entre(y, 2.5, 3.3), n = entre(y, 1.5, 1.95);
+    let c = .5 + .5 * entre(y, .1, .95) - entre(y, 2.1, 3) + penche * h;
     if (force !== null) c = force;
     f += (c - f) * (force !== null ? 1 - Math.exp(-dt / 95) : 1);
-    pose('--f', borne(f, 0, 1)); pose('--h', force !== null ? borne(1 - Math.abs(f - .5) * 1.6) * h : h); pose('--a', a); pose('--b', b);
-    un.classList.toggle('vu', a > .02 && y < 2.8); deux.classList.toggle('vu', b > .02);
+    pose('--f', borne(f, 0, 1)); pose('--h', force !== null ? borne(1 - Math.abs(f - .5) * 1.6) * h : h); pose('--a', a); pose('--b', b); pose('--n', n);
+    const ici = y > 2.6 ? 1 : y > .6 ? 0 : -1; if (ici !== acte) { acte = ici; liens.forEach((l, i) => i === ici ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')); }
+    un.classList.toggle('vu', a > .02 && y < 3.1); deux.classList.toggle('vu', b > .02);
     for (const e of [...tabs, $('.palet')]) e.style.visibility = h < .01 ? 'hidden' : '';
     if (h > .02) volee(t, h); else { cache(true); bt = 0; }
     if (visible && (h > .02 || y !== but || force !== null)) requestAnimationFrame(pas); else { marche = false; avant = 0; }
@@ -53,9 +55,8 @@ else {
   // --- survol : le côté regardé prend un peu de place, le verre s'incline et s'éclaire
   if (souris) for (const [i, t] of tabs.entries()) {
     const v = t.querySelector('.carte');
-    t.addEventListener('pointerenter', () => { survol = i ? -.055 : .055; });
-    t.addEventListener('pointerleave', () => { survol = 0; v.style.setProperty('--rx', '0deg'); v.style.setProperty('--ry', '0deg'); });
-    t.addEventListener('pointermove', e => { const r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, z = (e.clientY - r.top) / r.height; v.style.setProperty('--x', x * 100 + '%'); v.style.setProperty('--y', z * 100 + '%'); v.style.setProperty('--ry', borne(x - .5, -.8, .8) * 9 + 'deg'); v.style.setProperty('--rx', borne(.5 - z, -.8, .8) * 7 + 'deg'); }, { passive: true });
+        t.addEventListener('pointerleave', () => { survol = 0; v.style.setProperty('--rx', '0deg'); v.style.setProperty('--ry', '0deg'); });
+    t.addEventListener('pointermove', e => { survol = i ? -.055 : .055; const r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, z = (e.clientY - r.top) / r.height; v.style.setProperty('--x', x * 100 + '%'); v.style.setProperty('--y', z * 100 + '%'); v.style.setProperty('--ry', borne(x - .5, -.8, .8) * 9 + 'deg'); v.style.setProperty('--rx', borne(.5 - z, -.8, .8) * 7 + 'deg'); }, { passive: true });
   }
   // --- clic : le jeu choisi prend tout l'écran, puis la page s'ouvre
   for (const [i, t] of tabs.entries()) t.addEventListener('click', e => {
