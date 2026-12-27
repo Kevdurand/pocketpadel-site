@@ -25,3 +25,5 @@ footer p{margin:4px 0 0;font-size:14px}
 .texte li{margin:6px 0}.texte mark{background:var(--or);color:inherit;padding:2px 6px;border-radius:6px}
 .adresse{font-size:clamp(20px,5.4vw,30px);font-weight:600;margin:18px 0}
 .texte footer{background:var(--nuit);color:var(--creme)}
+/* passage d'une page à l'autre */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.3,1)}}

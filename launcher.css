@@ -1,5 +1,5 @@
-/* page privée : la vitre du terrain, de nuit */
-.prive{min-height:100svh;display:grid;background:var(--nuit) url(img/crique.webp) 50% 40%/cover fixed}
+/* page privée : la baie du Club, en plein jour */
+.prive{min-height:100svh;display:grid;background:var(--nuit) url(img/baie.webp) 26% 50%/cover fixed}
 .prive main{display:grid;justify-items:center;align-content:center;gap:22px;padding:max(28px,env(safe-area-inset-top)) 16px 28px}
 .logo{line-height:0;border-radius:20px}.logo img{width:clamp(170px,24vh,250px);filter:drop-shadow(0 14px 16px rgba(3,8,30,.5))}
 .porte{width:min(520px,100%);border-radius:30px;padding:clamp(46px,8vw,58px) clamp(26px,8vw,56px);text-align:center;background:linear-gradient(135deg,rgba(38,64,150,.72),rgba(10,23,64,.78) 46%,rgba(18,36,92,.8))}
