@@ -13,7 +13,7 @@
 <main>
 <a class="logo" href="index.html"><img src="img/logo.webp" width="953" height="579" alt="Pocket Padel, retour à l'accueil"></a>
 <div class="porte verre"><i class="vis"></i><i class="vis"></i><i class="vis"></i><i class="vis"></i>
-<form id="entree" data-serveur="">
+<form id="entree" data-serveur="https://pocket-padel-launcher.pocketpadelclub.workers.dev/">
 <h1>Espace privé</h1><p>Entre le mot de passe que nous t'avons donné.</p>
 <label for="mdp">Mot de passe</label>
 <div class="champ"><input id="mdp" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" required><button type="button" id="voir" aria-pressed="false" aria-controls="mdp">Afficher</button></div>
@@ -23,7 +23,7 @@
 </form>
 <section id="ouvert" hidden><h1 tabindex="-1"></h1><p></p><a class="b" hidden></a><button type="button" class="b" disabled hidden></button></section>
 </div>
-<small>Contre les essais en série, ton adresse IP est traitée par notre serveur (Google Cloud, en Belgique) et gardée 30 jours au plus. <a href="confidentialite.html">Confidentialité</a></small>
+<small>Contre les essais en série, notre serveur (Cloudflare) garde une empreinte de ton adresse IP pendant 15 minutes. <a href="confidentialite.html">Confidentialité</a></small>
 </main>
 <script src="launcher.js"></script>
 </body>
