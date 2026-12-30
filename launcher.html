@@ -29,6 +29,40 @@
 <li>Clique sur « Installer » (environ 2 Go), puis sur « Jouer ».</li></ol>
 <p>Il te faut Windows 10 ou 11, une carte graphique de jeu et 6 Go libres. Si « Exécuter quand même » n'apparaît pas, préviens-nous : ne coupe pas ta protection.</p></div></section>
 </div>
+<!-- Bloc « Demande ton accès » : seul ajout à cette page -->
+<!-- Ne jamais écrire le mot de passe ici : le dépôt du site est public. -->
+<section class="porte verre demande" data-mail="pocketpadelclub@gmail.com" hidden>
+  <h2>Pas encore de mot de passe ?</h2>
+  <p>On fait entrer les joueurs petit à petit. Écris-nous : on te répond avec le mot de passe et les étapes pour installer le jeu.</p>
+  <p><b>Il te faut un PC sous Windows 10 ou 11</b> avec une carte graphique de jeu. Pas de téléphone ni de Mac.</p>
+  <a class="b" href="#">Demande ton accès</a>
+  <p class="secours">Rien ne s'ouvre ? Écris à <b></b></p>
+  <button type="button" class="copier">Copier l'adresse</button>
+  <p class="petit">Ton adresse sert seulement à te répondre et à te prévenir pour le jeu. Demande-nous de l'effacer quand tu veux.</p>
+</section>
+<style>
+.demande h2{font-size:clamp(27px,6.5vw,34px)}
+.demande a.b{display:block;margin-top:22px}
+.demande .secours{font-size:16px;overflow-wrap:anywhere}
+.demande .copier{min-height:44px;margin-top:6px;padding:0 16px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);font:500 16px Fredoka,sans-serif}
+.demande .copier:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.demande .petit{font-size:14.5px;line-height:1.42;color:#d5dffc}
+.prive:has(#entree[hidden]) .demande{display:none}
+</style>
+<script>
+{
+  const s = document.querySelector('.demande'), mail = s.dataset.mail.trim();
+  if (/^[^\s@\[\]]+@[^\s@\[\]]+\.[a-z]{2,}$/i.test(mail)) {
+    const corps = "Salut,\r\n\r\nJ'aimerais essayer Pocket Padel Club.\r\n\r\nMon prénom ou mon pseudo : \r\nJ'ai un PC sous Windows 10 ou 11 (oui ou non) : \r\nSa carte graphique, si je la connais : \r\nOù j'ai vu le jeu : \r\n\r\nMerci !";
+    s.querySelector('a.b').href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Je veux essayer Pocket Padel Club') + '&body=' + encodeURIComponent(corps);
+    s.querySelector('.secours b').textContent = mail;
+    const c = s.querySelector('.copier');
+    c.onclick = () => navigator.clipboard.writeText(mail).then(() => { c.textContent = 'Adresse copiée'; }, () => { c.textContent = 'Sélectionne l\'adresse à la main'; });
+    s.hidden = false;
+  }
+}
+</script>
+<!-- Fin du bloc « Demande ton accès » -->
 <small>Contre les essais en série, notre serveur (Cloudflare) garde une empreinte de ton adresse IP pendant 15 minutes. <a href="confidentialite.html">Confidentialité</a></small>
 </main>
 <script src="launcher.js"></script>
