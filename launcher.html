@@ -13,6 +13,13 @@
 .libre .sous{font-size:15px;color:#d5dffc}
 .libre .envoi{margin-top:26px;padding:18px;border-radius:20px;background:rgba(12,26,66,.6)}
 .libre .envoi p{margin-top:0}.libre .envoi .b{margin-top:16px}
+.ecran{margin-top:12px;padding:18px 18px 16px;border-radius:6px;background:#0063b1;color:#fff;font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+.ecran b{display:block;font-weight:400;font-size:21px;margin-bottom:8px}.ecran u{display:inline-block;margin-top:8px}
+.ecran i{display:block;width:max-content;margin:12px 0 0 auto;padding:6px 14px;border:2px solid #fff;font-style:normal}
+.ecran u,.ecran i{outline:3px solid var(--or);outline-offset:3px;border-radius:3px}
+.etapes figure{margin:0}.etapes figcaption{margin-top:8px;font-size:14px;color:#d5dffc}
+.etapes details{margin-top:18px;padding:14px 18px;border-radius:18px;background:rgba(12,26,66,.6)}
+.etapes summary{cursor:pointer;font:500 17px Fredoka,sans-serif}.etapes details p{margin-top:10px!important}
 </style>
 </head>
 <body class="accueil prive">
@@ -26,11 +33,14 @@
 <p class="sous" id="sous">PC sous Windows 10 ou 11, carte graphique de jeu, 6 Go libres.</p>
 <div class="envoi" id="ailleurs" hidden><p><b>Le jeu se joue sur un PC Windows.</b> Envoie-toi cette page pour l'ouvrir sur ton ordinateur.</p><button type="button" class="b" id="envoyer">M'envoyer le lien</button></div>
 <div class="etapes"><h2>Installe le jeu</h2><ol>
-<li>Ouvre le fichier téléchargé. Si ton navigateur hésite, choisis «&nbsp;Conserver&nbsp;».</li>
-<li>Windows ne connaît pas encore le jeu. Clique sur «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;». Fais-le seulement avec ce fichier.</li>
+<li>Ouvre le fichier téléchargé. Si ton navigateur hésite, choisis «&nbsp;Conserver&nbsp;». Avec Edge, passe la souris sur le fichier, clique sur les trois points, «&nbsp;Conserver&nbsp;», «&nbsp;Afficher plus&nbsp;», puis «&nbsp;Conserver quand même&nbsp;».</li>
+<li>Windows affiche peut-être un écran bleu. C'est prévu&nbsp;: clique sur «&nbsp;Informations complémentaires&nbsp;», puis sur «&nbsp;Exécuter quand même&nbsp;».
+<figure><div class="ecran" role="img" aria-label="Dessin de l'écran bleu de Windows, avec les deux endroits où cliquer"><b>Windows a protégé votre ordinateur</b>Une application non reconnue a été arrêtée.<br><u>Informations complémentaires</u><i>Exécuter quand même</i></div><figcaption>Un dessin de cet écran, avec les deux endroits où cliquer. Le second apparaît après le premier.</figcaption></figure></li>
 <li>Clique sur «&nbsp;Installer&nbsp;» (environ 2,5 Go), puis sur «&nbsp;Jouer&nbsp;».</li></ol>
 <p>Le mode histoire est ouvert à tout le monde. Le mode en ligne débute avec 25 places : quand elles sont prises, le jeu te le dit et tu continues en mode histoire.</p>
-<p>Si «&nbsp;Exécuter quand même&nbsp;» n'apparaît pas, écris-nous à pocketpadelclub@gmail.com et ne coupe pas ta protection.</p></div>
+<details open><summary>Pourquoi Windows affiche ce message&nbsp;?</summary>
+<p>Notre jeu est tout neuf, et Windows prévient pour chaque programme qu'il ne connaît pas encore. Il n'a pas trouvé de virus&nbsp;: il ne l'a simplement pas encore assez vu. Le message part tout seul quand assez de joueurs ont installé le jeu.</p>
+<p>Continue seulement si tu as téléchargé le jeu ici, sur pocketpadelgame.com. Si un message parle d'un virus ou d'une menace, ou si «&nbsp;Exécuter quand même&nbsp;» n'apparaît pas, arrête-toi et écris-nous à pocketpadelclub@gmail.com. Ne coupe jamais ta protection.</p></details></div>
 </div>
 <small>Pour compter les téléchargements, notre serveur (Cloudflare) garde une empreinte de ta connexion jusqu'au lendemain. <a href="confidentialite.html">Confidentialité</a></small>
 </main>
